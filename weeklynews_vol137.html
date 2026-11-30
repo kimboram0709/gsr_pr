@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly News & Insights Vol.137</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1F2A44; --navy-dark:#141B2E; --gold:#C9A227; --gold-light:#E8C766;
+  --bg:#F5F5F2; --card:#FFFFFF; --text:#222222; --text-sub:#666666; --border:#E4E2DB;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif; background:var(--bg); color:var(--text); line-height:1.6; overflow-x:hidden;}
+.wrap{max-width:960px; margin:0 auto; padding:0 20px 60px;}
+
+.banner{background:linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%); color:#fff; padding:22px 20px 40px; text-align:center;}
+.banner .icon-strip{display:flex; justify-content:space-around; align-items:flex-end; padding:16px 24px 26px; max-width:420px; margin:0 auto; opacity:0.55;}
+.banner .icon-strip svg{width:28px; height:28px;}
+.banner .brand-row{display:flex; align-items:center; justify-content:center; margin-bottom:14px;}
+.banner .brand-row .logo-chip{display:inline-flex; align-items:center; justify-content:center; background:#fff; border-radius:10px; padding:10px 22px;}
+.banner .brand-row img{height:36px; width:auto; display:block;}
+.banner .brand-row .kicker{font-size:13px; letter-spacing:2px; color:var(--gold-light); font-weight:700; text-transform:uppercase;}
+.banner h1{font-size:32px; font-weight:900; margin:6px 0 4px; letter-spacing:-0.5px;}
+.banner .meta{font-size:15px; color:#C9CDD8; font-weight:500;}
+.banner .meta .vol{color:var(--gold-light); font-weight:700;}
+
+.section-title{font-size:20px; font-weight:700; color:var(--navy); border-left:4px solid var(--gold); padding-left:12px; margin:32px 0 16px;}
+.section-title:first-of-type{margin-top:32px;}
+
+.video-block{margin:0 0 8px; text-align:center;}
+.video-thumb{position:relative; display:inline-block; max-width:640px; width:100%; border-radius:12px; overflow:hidden; border:1px solid var(--border); text-decoration:none; cursor:pointer;}
+.video-embed{position:relative; max-width:640px; width:100%; margin:0 auto; padding-top:56.25%; height:0; border-radius:12px; overflow:hidden; border:1px solid var(--border);}
+.video-embed iframe{position:absolute; top:0; left:0; width:100%; height:100%; border:0;}
+.video-thumb img{display:block; width:100%; height:auto; background:#0d1220;}
+.video-thumb .play{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:78px; height:78px; border-radius:50%; background:rgba(255,255,255,0.92); box-shadow:0 6px 20px rgba(0,0,0,0.35); display:flex; align-items:center; justify-content:center; transition:transform .18s ease, background .18s ease;}
+.video-thumb:hover .play{transform:translate(-50%,-50%) scale(1.08); background:#ffffff;}
+.video-thumb .play::after{content:""; border-style:solid; border-width:14px 0 14px 22px; border-color:transparent transparent transparent var(--navy); margin-left:5px;}
+
+.summary-block{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:26px 28px;}
+.summary-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.summary-card{display:flex; gap:12px; align-items:flex-start; background:#FBFAF7; border:1px solid var(--border); border-radius:10px; padding:14px 16px;}
+.summary-card.wide{grid-column:1 / -1;}
+.summary-card .icon-badge{flex-shrink:0; width:38px; height:38px; border-radius:50%; background:var(--navy); display:flex; align-items:center; justify-content:center;}
+.summary-card .icon-badge svg{width:19px; height:19px;}
+.summary-card h3{font-size:14px; color:var(--navy); margin-bottom:3px; font-weight:700; line-height:1.3;}
+.summary-card p{font-size:13px; color:var(--text-sub); line-height:1.55;}
+@media (max-width:600px){.summary-grid{grid-template-columns:1fr;} .summary-card.wide{grid-column:auto;}}
+
+.implications{margin-top:22px; padding-top:20px; border-top:1px dashed var(--border);}
+.implications h3.label{font-size:13px; color:var(--gold); letter-spacing:1px; font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:6px;}
+.implications h3.label svg{width:15px; height:15px; flex-shrink:0;}
+.implications ol{padding-left:20px;}
+.implications li{font-size:14.5px; margin-bottom:8px; color:var(--text);}
+.implications li b{color:var(--navy);}
+
+.content-layout{display:flex; gap:24px; align-items:flex-start;}
+.sidebar{width:230px; flex-shrink:0; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; position:sticky; top:16px;}
+.sidebar-item{display:flex; justify-content:space-between; align-items:center; padding:11px 12px; border-radius:8px; cursor:pointer; font-size:14.5px; color:var(--text); margin-bottom:2px; font-weight:500; transition:background .15s;}
+.sidebar-item:hover{background:#F2F0E9;}
+.sidebar-item.active{background:var(--navy); color:#fff; font-weight:700;}
+.sidebar-item .count{font-size:12px; color:var(--text-sub); background:#EFEDE6; border-radius:10px; padding:2px 9px; min-width:20px; text-align:center;}
+.sidebar-item.active .count{background:rgba(255,255,255,0.22); color:#fff;}
+.main-content{flex:1; min-width:0;}
+@media (max-width:760px){.content-layout{flex-direction:column;} .sidebar{width:100%; position:static;}}
+
+.cat-section{margin-bottom:36px;}
+.cat-section h2{font-size:18px; font-weight:700; color:var(--navy); margin-bottom:14px;}
+.card{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px 22px; margin-bottom:12px;}
+.card-head{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; cursor:pointer;}
+.card-head .title-group{flex:1; min-width:0;}
+.card-title-link{display:block; font-size:16px; font-weight:700; color:var(--text); margin-bottom:6px; text-decoration:none; overflow-wrap:break-word; word-break:keep-all;}
+.card-title-link:hover{color:var(--navy); text-decoration:underline;}
+.card-meta{font-size:13px; color:var(--text-sub);}
+.card-meta .press{color:var(--navy); font-weight:700;}
+.card-summary{font-size:13.5px; color:var(--text); margin-top:8px; padding-top:8px; border-top:1px dashed var(--border); overflow-wrap:break-word; word-break:keep-all;}
+.card-summary b{color:var(--gold); font-weight:700; margin-right:4px;}
+.toggle-icon{font-size:13px; color:var(--gold); font-weight:700; white-space:nowrap; user-select:none;}
+.preview{max-height:0; overflow:hidden; transition:max-height .3s ease; font-size:14px; color:var(--text-sub); line-height:1.8;}
+.preview-inner{padding-top:14px; border-top:1px solid var(--border); margin-top:14px;}
+.card.open .preview{max-height:1400px;}
+.card.open .toggle-icon .arrow{transform:rotate(180deg);}
+.toggle-icon .arrow{display:inline-block; transition:transform .2s; margin-left:4px;}
+.read-more{display:inline-block; margin-top:12px; font-size:13.5px; font-weight:700; color:var(--navy); text-decoration:none; border-bottom:1px solid var(--gold);}
+.note{font-size:12.5px; color:#a35b1f; background:#FBF1E4; border:1px solid #F0DDBB; border-radius:6px; padding:8px 10px; margin-bottom:10px;}
+footer{text-align:center; padding:32px 0 0; color:var(--text-sub); font-size:12.5px; border-top:1px solid var(--border); margin-top:20px;}
+@media (max-width:600px){.banner h1{font-size:24px;} .summary-block{padding:20px;} .card{padding:14px 16px;}}
+</style>
+</head>
+<body>
+
+<div class="banner">
+<div class="icon-strip">
+<svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.6"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="9" cy="20" r="1.4" fill="#E8C766"/><circle cx="17" cy="20" r="1.4" fill="#E8C766"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.6"><rect x="1" y="7" width="13" height="9"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="1.6" fill="#E8C766"/><circle cx="17" cy="18" r="1.6" fill="#E8C766"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.6"><path d="M4 19V5l6 3 6-3 4 2v12"/><path d="M4 19h16M10 8v11M16 5v11"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.6"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg>
+</div>
+<div class="brand-row"><span class="logo-chip"><img src="data:image/png;base64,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" alt="GS Retail"></span></div>
+<h1>Weekly News &amp; Insights</h1>
+<div class="meta"><span class="vol">Vol. 137</span> &nbsp;|&nbsp; 26.12.01</div>
+</div>
+
+<div class="wrap">
+<div class="section-title">5분 리포트</div>
+<div class="video-block">
+<div class="video-thumb" id="video-thumb" onclick="playInlineVideo()" role="button" tabindex="0" aria-label="영상 재생">
+<img src="https://drive.google.com/thumbnail?id=1GlA8mmS1-A4A4CjEcWXMIRWgbdwlbE8s&sz=w1000" alt="이번 주 영상 썸네일">
+<span class="play"></span>
+</div>
+</div>
+<script>
+function playInlineVideo() {
+  var block = document.getElementById("video-thumb").parentElement;
+  block.innerHTML = '<div class="video-embed"><iframe src="https://drive.google.com/file/d/1GlA8mmS1-A4A4CjEcWXMIRWgbdwlbE8s/preview" allow="autoplay" allowfullscreen frameborder="0"></iframe></div>';
+}
+</script>
+
+<div class="section-title">Executive Summary</div>
+<div class="summary-block">
+<div class="summary-grid">
+<div class="summary-card">
+<span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8"><path d="M4 19V5l6 3 6-3 4 2v12"/><path d="M4 19h16M10 8v11M16 5v11"/></svg></span>
+<div>
+<h3>① 온라인 60% 시대, 대형마트 중심 오프라인 재편 가속</h3>
+<p>10월 유통 매출에서 온라인 비중이 60.3%로 높아지고 대형마트는 7.7%에 그친 가운데, 홈플러스 재휴업을 계기로 대형마트 규제와 식자재마트 형평성 논쟁이 다시 커지고 있습니다.</p>
+</div>
+</div>
+<div class="summary-card">
+<span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="9" cy="20" r="1.4" fill="#E8C766"/><circle cx="17" cy="20" r="1.4" fill="#E8C766"/></svg></span>
+<div>
+<h3>② 편의점, 속도·현지화·시간대 공략으로 성장동력 다변화</h3>
+<p>편의점들은 국내 중소 제조사와의 2주 단위 신상품 개발, 품절템 수요 흡수, 아침 간편식 확대, 해외 현지화 출점으로 포화된 내수 시장의 한계를 넘어서고 있습니다.</p>
+</div>
+</div>
+<div class="summary-card">
+<span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+<div>
+<h3>③ AI 쇼핑 에이전트, 연말 대목에서 본격 시험대에 올라</h3>
+<p>빅테크가 AI 쇼핑 기능을 앞다퉈 강화하고 월마트와 아마존이 외부 AI에 대해 개방과 차단으로 엇갈린 가운데, 국내 생성형 AI 이용자의 절반이 AI 추천 제품을 구매하는 등 쇼핑의 출발점이 바뀌고 있습니다.</p>
+</div>
+</div>
+<div class="summary-card">
+<span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></span>
+<div>
+<h3>④ 리테일미디어·라이브커머스로 고객 접점 수익화 확대</h3>
+<p>글로벌 유통사와 이마트가 구매 데이터와 매장 미디어를 결합한 광고 사업을 키우고, 홈쇼핑은 4050 팬덤 라이브와 AI 방송으로 제작비를 줄이며 콘텐츠 경쟁력을 높이고 있습니다.</p>
+</div>
+</div>
+<div class="summary-card wide">
+<span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg></span>
+<div>
+<h3>⑤ 소비심리·소매판매 동반 약세, 연말 내수 하방 압력</h3>
+<p>11월 소비자심리지수가 7개월 만의 최저인 103.1로 떨어지고 10월 소매판매도 4.2% 감소해, 연말 대목에도 신중한 소비가 이어질 가능성이 큽니다.</p>
+</div>
+</div>
+</div>
+<div class="implications">
+<h3 class="label"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="1.8"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.3 1 2.1V16h6v-.4c0-.8.4-1.5 1-2.1A6 6 0 0 0 12 3z"/></svg>사업 시사점</h3>
+<ol>
+<li><b>매장과 데이터를 '미디어 자산'으로 재정의</b> — 얇아지는 상품 마진을 보완하려면 점포 공간과 앱, 구매 데이터를 연결해 광고 효과를 실제 구매까지 측정하는 구조를 갖추는 것이 중요합니다. 업태와 관계없이 고객 접점이 많은 채널일수록 데이터 기반 협력사 마케팅이 새로운 수익원이 될 수 있습니다.</li>
+<li><b>AI 에이전트에 '선택받는' 상품·정보 체계 구축</b> — 쇼핑의 출발점이 검색창에서 AI 대화로 옮겨가는 만큼, 가격·재고·배송 정보를 정확하게 관리하고 AI가 인용하기 쉬운 형태로 상품 정보를 정비해야 합니다. 외부 AI 플랫폼과의 협력 범위와 고객 데이터 보호 원칙도 미리 정해 두는 것이 필요합니다.</li>
+<li><b>짧아진 유행 주기에 맞춘 속도와 근거리 경험</b> — 유행 수명이 몇 주 단위로 짧아지고 소비심리가 위축된 상황에서는 빠른 상품 기획과 생활권 내 즉시 구매 경험이 경쟁력을 좌우합니다. 협력 제조사 네트워크와 데이터 분석을 결합해 실패 비용을 낮추는 운영 방식이 업태 전반에 요구됩니다.</li>
+</ol>
+</div>
+</div>
+
+<div class="section-title">Deep Dive</div>
+<div class="content-layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-item active" data-target="all">전체 카테고리 <span class="count">19</span></div>
+<div class="sidebar-item" data-target="cat-유통">유통 전반 및 채널별 동향 <span class="count">7</span></div>
+<div class="sidebar-item" data-target="cat-소비">소비 및 유통 트렌드 <span class="count">3</span></div>
+<div class="sidebar-item" data-target="cat-ai">AI 및 리테일 테크 <span class="count">4</span></div>
+<div class="sidebar-item" data-target="cat-정책">유통 관련 정책 및 규제 <span class="count">2</span></div>
+<div class="sidebar-item" data-target="cat-경제">경제 일반 <span class="count">2</span></div>
+<div class="sidebar-item" data-target="cat-해외">해외 유통 트렌드 <span class="count">1</span></div>
+</aside>
+<div class="main-content">
+
+<div class="cat-section" id="cat-유통">
+<h2>유통 전반 및 채널별 동향</h2>
+
+<div class="card">
+<div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+<div class="title-group">
+<a class="card-title-link" href="https://www.etoday.co.kr/news/view/2652708" target="_blank" rel="noopener" onclick="event.stopPropagation()">온라인 10.9%↑·대형마트 14.1%↓⋯10월 유통매출 '희비'</a>
+<div class="card-meta"><span class="press">이투데이</span> · 2026-11-25</div>
+<div class="card-summary"><b>한줄요약</b>10월 주요 유통업체 매출은 5.7% 늘었지만 추석 기저효과로 대형마트가 14.1% 급감하며 온·오프라인 희비가 갈렸다.</div>
+</div>
+<div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
+</div>
+<div class="preview"><div class="preview-inner">
+산업통상부가 25일 발표한 '2026년 10월 주요 유통업체 매출 동향'에 따르면 오프라인 15개사와 온라인 11개사의 전체 매출은 전년 같은 달보다 5.7% 늘었다. 지난해 10월 초였던 추석 연휴가 올해는 9월 하순으로 당겨지면서 명절 특수가 사라진 오프라인은 1.4% 감소했지만, 온라인이 두 자릿수 성장으로 전체 실적을 끌어올렸다.<br><br>업태별로 보면 대형마트가 14.1% 줄며 두 달 연속 이어지던 증가세가 꺾였다. 식품(-13.1%), 가전·문화(-29.1%), 가정·생활(-14.5%) 등 테넌트를 제외한 대부분 품목이 하락했다. 반면 편의점은 즉석식품(10.8%)과 가공식품(3.9%)이 늘며 3.6% 증가했고, SSM도 신선·조리식품(5.0%)과 농수축산물(2.1%) 호조로 0.9% 늘었다. 편의점·SSM은 공휴일 수와 강수일수가 줄어든 덕에 구매 건수가 각각 3.9%, 4.5% 증가했다. 백화점은 의류 판매에 힘입어 1.0% 성장했다.<br><br>온라인은 주요 플랫폼의 쇼핑행사 효과로 10.9% 늘었으며 식품(17.2%), 배달 등 서비스(14.4%), 뷰티(10.8%)가 성장을 이끌었다. 업태별 매출 비중은 온라인 60.3%, 편의점 15.2%, 백화점 14.8%, 대형마트 7.7%, SSM 2.0% 순이었다.
+<br><br>
+<a class="read-more" href="https://www.etoday.co.kr/news/view/2652708" target="_blank" rel="noopener">전문 보기 →</a>
+</div></div>
+</div>
+
+<div class="card">
+<div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+<div class="title-group">
+<a class="card-title-link" href="https://www.asiatime.co.kr/article/20261124500352" target="_blank" rel="noopener" onclick="event.stopPropagation()">해외서 성장동력 찾는 편의점…'현지화' 기반에 'K상품' 입혔다</a>
+<div class="card-meta"><span class="press">아시아타임즈</span> · 2026-11-24</div>
+<div class="card-summary"><b>한줄요약</b>국내 점포 수가 줄어든 가운데 GS25·CU 등 편의점들이 현지 음식과 K푸드를 결합한 현지화 전략으로 해외에서 성장세를 이어가고 있다.</div>
+</div>
+<div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
+</div>
+<div class="preview"><div class="preview-inner">
+산업통상부 집계에 따르면 9월 GS25·CU·세븐일레븐·이마트24의 국내 점포 수는 5만3348개로 전년보다 0.7% 줄었다. 같은 기간 매출은 2.9%, 점포당 매출은 3.6% 늘었다. 국내 출점이 한계에 다다르자 K편의점은 현지 식문화와 생활 동선에 맞춘 해외 확장으로 성장동력을 찾고 있다.<br><br>GS25 해외 점포는 베트남 461개, 몽골 284개, 캄보디아 1개 등 746개다. 20일 캄보디아 프놈펜에 약 400㎡ 규모의 카페형 1호점을 열고 붕어빵·삼각김밥 등 한국형 먹거리 비중을 50% 수준으로 높였으며, 내년 해외 1000점과 캄보디아 10년 내 500점을 목표로 한다. 베트남에서는 현지식 찐빵 '반바오'와 떡볶이·김밥을 함께 팔아 상반기 합작법인 매출이 903억원으로 31.3% 늘었고, 해외 일매출 1위 점포도 붕따우 해변의 베트남 매장이다. CU는 몽골(672개), 말레이시아(188개), 카자흐스탄(74개), 하와이(5개) 등 해외 점포가 939개로 연초보다 177개 늘었다. 몽골식 만두 '보즈'와 '호쇼르'를 간편식으로 개발했고, 몽골 운영사 프리미엄넥서스는 1~9월 영업이익 약 197억원으로 지난해 연간 실적(약 183억원)을 넘어섰다. 내년 상반기 해외 1000점, 2028년까지 진출국 5개 이상이 목표다.<br><br>이마트24는 말레이시아 110개, 캄보디아 50개 등 해외 점포 163개를 운영하며 내년 말까지 말레이시아 150개, 캄보디아 100개로 늘릴 계획이다. 캄보디아 일평균 매출은 진출 첫해보다 41% 늘었고, 9월에는 현지 에너지 기업과 손잡고 국도변에 첫 주유소 결합형 매장을 열었다. 코리아세븐은 별도 해외 출점 계획이 없는 것으로 알려졌다.
+<br><br>
+<a class="read-more" href="https://www.asiatime.co.kr/article/20261124500352" target="_blank" rel="noopener">전문 보기 →</a>
+</div></div>
+</div>
+
+<div class="card">
+<div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+<div class="title-group">
+<a class="card-title-link" href="https://www.chosun.com/economy/industry-company/2026/11/25/2PMAWYAEI5ARTF3MKURVJ4IJII/" target="_blank" rel="noopener" onclick="event.stopPropagation()">2주면 '신상' 개발… 편의점, 제조사 손잡고 속도전</a>
+<div class="card-meta"><span class="press">조선일보</span> · 2026-11-25</div>
+<div class="card-summary"><b>한줄요약</b>편의점들이 국내 중소 제조사와의 동시다발 분업과 AI 분석을 결합해 신상품을 2주~한 달 만에 내놓으며, 매주 80종 이상을 쏟아내는 속도전을 벌이고 있다.</div>
+</div>
+<div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
+</div>
+<div class="preview"><div class="preview-inner">
+9월 중소 디저트 제조사 로로에프엔비(모모즈랩)가 GS25 MD에게 생초콜릿을 넣은 찹쌀떡 시제품을 가져왔고, 품평회부터 포장 디자인, 양산 라인 세팅까지 한 달 만에 마쳤다. 10월 출시된 생초코 찹쌀떡은 한 달도 안 돼 35만개가 팔렸다. GS25 디저트·베이커리 MD 두 명이 이런 방식으로 올해 10월까지 내놓은 신상품은 250종이 넘는다. 지난해 GS25와 CU의 신상품은 각각 약 4200개, 4000개로 1년 새 500개 이상 늘었고, 매주 80종꼴로 전국 5만5000여 점포에 새 상품이 깔린다. 대형 식품사가 신제품 하나에 통상 6개월~1년을 들이는 것과 대조적이다.<br><br>속도의 비결은 여러 공장의 동시다발 분업이다. CU는 버터떡이 뜨자 떡 설비를 갖춘 조이푸드와 빵 시트에 강한 참조은에 동시에 개발을 맡겨 각각 2주 만에 제품을 냈고, 생크림에 강한 푸드코아는 크림빵 2종을 3주 만에 완성했다. 과자·빵·떡류 제조업체가 1년 새 3604곳에서 3674곳으로 늘 만큼 국내 중소 공장 생태계도 탄탄해져, 제조사가 먼저 시제품을 역제안하기도 한다. 여기에 본사의 AI·데이터 분석이 더해진다. GS25는 온라인 언급량으로 유행 후보를 찾고, 이마트24는 SNS 아이디어와 AI 분석을 비교하며, CU는 7월부터 수백만 명의 AI 가상 소비자에게 구매 의향과 적정 가격을 미리 평가받는다.<br><br>세븐일레븐 분석에서 버터떡 유행은 2~3주에 그쳤다. 이 때문에 업계는 단가가 싼 해외 공장 대신 즉시 물량을 댈 수 있는 국내 공장을 택하고 있으며, GS25는 봄동겉절이비빔밥 첫 물량 1000개에 1500개를 추가 생산해 반나절 만에 2500개를 팔기도 했다. 빠른 회전 덕에 세븐일레븐의 1~10월 디저트 매출은 61% 늘었다. 다만 유행 뒤 남는 원료 재고는 숙제로, 이마트24는 두바이 초콜릿 상품을 20종 넘게 운영하다 1종만 남겼고 CU는 피스타치오 재고를 활용할 후속 상품을 협력사와 검토하고 있다.
+<br><br>
+<a class="read-more" href="https://www.chosun.com/economy/industry-company/2026/11/25/2PMAWYAEI5ARTF3MKURVJ4IJII/" target="_blank" rel="noopener">전문 보기 →</a>
+</div></div>
+</div>
+
+<div class="card">
+<div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+<div class="title-group">
+<a class="card-title-link" href="https://www.newsis.com/view/NISX20261125_0003882951" target="_blank" rel="noopener" onclick="event.stopPropagation()">"아침 거르는 2030 잡아라" 편의점·외식업계, 아침 한 끼 선점 경쟁</a>
+<div class="card-meta"><span class="press">뉴시스</span> · 2026-11-27</div>
+<div class="card-summary"><b>한줄요약</b>20·30대의 아침식사 실천율이 40%대에 머물자 편의점·커피·버거 업계가 간편한 아침 메뉴를 늘리며 아침 시간대 수요 선점에 나섰다.</div>
+</div>
+<div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
+</div>
+<div class="preview"><div class="preview-inner">
+2026년 사회조사 결과 13세 이상 인구의 아침식사 실천율은 65.8%로 2년 전보다 2.5%포인트 올랐지만 연령별 격차가 컸다. 60세 이상은 88.5%인 반면 20대는 42.1%, 30대는 46.4%로 가장 낮았다. 편의점과 외식업계는 이 공백을 새로운 수요로 보고 출근길 메뉴를 확대하고 있다.<br><br>CU는 1월 선보인 'get모닝' 시리즈의 꼬마김밥이 10월 누적 판매 400만개를 넘었으며, 시리즈 매출의 68%를 차지한다. 꼬마김밥 구매자의 54.3%가 20·30대였고, 오전 5~9시 김밥 매출 비중은 지난해 9월 18.6%에서 올해 9월 21.7%로 높아졌다. 1~9월 전체 김밥 매출도 19.4% 늘었다.<br><br>외식업계도 가세했다. 메가MGC커피는 10월 1200개 매장에서 샌드위치 6종을 내놓은 뒤 판매 매장을 약 2500곳으로 늘렸고, 판매량의 약 40%가 오전 8~11시에 몰렸다. 스타벅스는 모닝세트 구매 고객이 1~4월 약 42% 늘었고, 버거킹은 모닝 메뉴 개편 후 관련 매출이 약 8.2배 증가해 운영 매장을 190곳으로 확대했다. 맥도날드는 고단백 모닝 버거 등 신메뉴를 선보였다.
+<br><br>
+<a class="read-more" href="https://www.newsis.com/view/NISX20261125_0003882951" target="_blank" rel="noopener">전문 보기 →</a>
+</div></div>
+</div>
+
+<div class="card">
+<div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+<div class="title-group">
+<a class="card-title-link" href="https://zdnet.co.kr/view/?no=20261126193320" target="_blank" rel="noopener" onclick="event.stopPropagation()">라방 보는 4050…라이브커머스 큰손 됐다</a>
+<div class="card-meta"><span class="press">지디넷코리아</span> · 2026-11-26</div>
+<div class="card-summary"><b>한줄요약</b>4050세대가 라이브커머스 구매자의 63.7%를 차지하는 큰손으로 떠오르자 홈쇼핑·플랫폼들이 토크형 콘텐츠와 진행자 팬덤 중심의 모바일 라이브를 늘리고 있다.</div>
+</div>
+<div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
+</div>
+<div class="preview"><div class="preview-inner">
+4050세대가 라이브커머스의 핵심 소비층으로 자리 잡았다. 그립이 1~9월 데이터를 분석한 결과 시청자 비중은 40대 31.0%, 50대 29.4%였고, 구매자 비중은 40대 43.9%, 50대 19.8%로 4050이 63.7%를 차지했다. 60대 이상 구매 비중도 5.5%로 1년 새 두 배 이상 늘었다. 상품을 직접 시연하고 실시간 질문에 답해 주는 방식이 TV홈쇼핑에 익숙한 중장년층의 온라인 구매 불안을 덜어준다는 평가다.<br><br>소비 방식도 달라졌다. 필요한 물건을 찾기보다 방송을 보다 새로운 상품을 발견하는 '발견형 쇼핑'이 늘었고, 특정 진행자의 방송을 정기적으로 챙겨 보며 방송 자체를 여가로 소비한다. 단골 고객은 전체 평균보다 방송을 4.9배 더 반복 시청했고, 1인당 구매 횟수는 2.4배, 재구매율은 80.5%로 평균보다 36.9%포인트 높았다.<br><br>기업들도 대응에 나섰다. 4050 플랫폼 퀸잇의 토크형 라이브 '스타일살롱'은 상반기 누적 시청자 80만명을 기록했고, 참여 브랜드 주간 매출이 평균 153% 늘었다. CJ온스타일은 간판 프로그램 IP를 모바일 라이브와 연계해 3분기 모바일 콘텐츠 커머스 취급고가 1634억원으로 104.1% 증가했다. 매출의 80%가 40~60대인 현대홈쇼핑은 모바일 라이브 '쇼라'와 VIP 전용 '시크릿 쇼라'를 강화해 중장년 고객 월평균 주문금액을 16% 끌어올렸다.
+<br><br>
+<a class="read-more" href="https://zdnet.co.kr/view/?no=20261126193320" target="_blank" rel="noopener">전문 보기 →</a>
+</div></div>
+</div>
+
+<div class="card">
+<div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+<div class="title-group">
+<a class="card-title-link" href="https://retailtalk.co.kr/Issue/?q=YToyOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjtzOjQ6InBhZ2UiO2k6MTt9&bmode=view&idx=175694522&t=board" target="_blank" rel="noopener" onclick="event.stopPropagation()">① 글로벌 유통업계 데이터 비즈니스</a>
+<div class="card-meta"><span class="press">리테일톡</span> · 2026-11-25</div>
+<div class="card-summary"><b>한줄요약</b>아마존·월마트·테스코·패밀리마트가 구매 데이터와 매장 미디어를 결합한 데이터·리테일미디어 사업을 핵심 수익원으로 키우고 있다.</div>
+</div>
+<div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
+</div>
+<div class="preview"><div class="preview-inner">
+유통업체들이 고객 구매 데이터를 분석해 제조사에 인사이트로 판매하는 데이터 비즈니스와, 자사 앱·온라인몰·매장을 광고 매체로 활용하는 리테일미디어를 결합해 새로운 수익원을 만들고 있다. 구매 데이터로 타깃을 정하고 광고 노출 후 실제 구매까지 측정할 수 있어 두 사업이 서로를 강화하는 구조다. WARC는 글로벌 리테일미디어 광고 시장이 2026년 2004억 달러에서 2027년 2234억 달러로 커져 전체 광고 시장의 15.2%를 차지할 것으로 내다봤다.<br><br>아마존은 지난해 소매 매출이 8.8% 늘어난 사이 광고 매출이 22.1% 증가했고, 미국 리테일미디어 시장 점유율이 78.9%에 이른다. 월마트는 광고 매출이 46% 급증하며 7분기 연속 30% 이상 성장했고, 스마트TV 업체 비지오와 스트리밍TV 광고 플랫폼 인수로 TV 시청 데이터와 구매 데이터를 연결했다. 테스코는 1995년 도입한 클럽카드로 30년 넘게 데이터를 쌓아 전체 매출의 85%를 회원과 연계하고, 매장 디지털 스크린 7500개 이상을 운영한다. 패밀리마트는 약 1만2000개 점포의 '패미마TV'와 주차장·취식공간을 활용한 체험형 광고로 매장 자체를 미디어로 바꾸고 있다.<br><br>얇아진 유통 마진을 보완하고, 광고 효과를 매출로 측정하려는 제조사 수요가 사업 확대의 배경이다. 다만 AI가 탐색과 구매를 대신하는 에이전틱 커머스가 확산하면 사이트 방문과 광고 노출이 줄고 개별 유통사 데이터의 가치가 낮아질 수 있어, 아마존과 월마트는 자체 AI 쇼핑 에이전트를 운영 중이다. 광고 성과 측정 기준의 표준화와 개인정보 보호의 균형도 과제로 제시됐다.
+<br><br>
+<a class="read-more" href="https://retailtalk.co.kr/Issue/?q=YToyOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjtzOjQ6InBhZ2UiO2k6MTt9&bmode=view&idx=175694522&t=board" target="_blank" rel="noopener">전문 보기 →</a>
+</div></div>
+</div>
+
+<div class="card">
+<div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+<div class="title-group">
+<a class="card-title-link" href="https://retailtalk.co.kr/Issue/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=175694556&t=board" target="_blank" rel="noopener" onclick="event.stopPropagation()">② 이마트의 데이터 비즈니스</a>
+<div class="card-meta"><span class="press">리테일톡</span> · 2026-11-25</div>
+<div class="card-summary"><b>한줄요약</b>이마트가 오프라인 점포망·이마트앱·구매 데이터를 하나로 묶은 리테일미디어 사업으로 광고 성과를 매장 구매까지 측정하며 신성장동력을 키우고 있다.</div>
+</div>
+<div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
+</div>
+<div class="preview"><div class="preview-inner">
+이마트는 전국 점포망과 디지털 접점을 연결한 옴니채널 데이터를 기반으로 리테일미디어 사업을 빠르게 키우고 있으며, 올해 관련 매출이 전년 대비 두 자릿수 성장하고 있다. 신세계포인트 회원은 약 2600만명, 매장과 앱 이용은 연간 약 3억6000만명에 이르고, 이마트앱 MAU는 300만명을 넘었다. 2017년 디지털 사이니지 구축에서 출발해 2023년 데이터 사업을 시작했고, 2025년에는 통합 리테일미디어네트워크(RMN) 전담 조직을 출범시켰다. 앱 이용이 늘면서 온라인 행동 데이터와 매장 구매 데이터를 연결할 수 있게 된 것이 전환점이 됐다.<br><br>핵심은 매장·앱·구매 데이터를 하나로 묶어 광고 노출이 실제 구매로 이어지는지까지 측정하는 구조다. 광고 화면 아래 실제 상품을 진열해 보고 바로 구매하게 하는 '미디어큐브'(트레이더스 월계점 등 신규·리뉴얼 매장 천장에 설치된 가로 6.75m 입체 LED), 광고 노출 고객 수와 주목 시간을 재는 AI 카메라, 광고주가 시장·고객 데이터를 실시간 확인하는 '데이터 인사이트' 플랫폼을 운영 중이며, 4분기부터 AI 요약 보고서 기능을 순차 도입한다. 향후 AI 고객 분석 에이전트와 셀프서브 광고 플랫폼도 선보일 계획이다.<br><br>성과도 나타나고 있다. 매운 라면 고객을 노렸던 한 식품사는 데이터 분석으로 짜장라면 구매 고객의 전환율이 더 높다는 사실을 확인해 타깃을 바꿨고, 매출 192%·객단가 40% 증가를 기록했다. 시식을 연계한 미디어큐브 캠페인 점포는 미진행 점포보다 해당 상품 매출이 두 배 이상 높았다. 광고주도 식품·생활용품에서 금융·자동차·서비스로 넓어지고 있다. 다만 국내 리테일미디어는 아직 초기 단계여서 실질 성과로 신뢰를 쌓는 것이 과제로 꼽힌다.
+<br><br>
+<a class="read-more" href="https://retailtalk.co.kr/Issue/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=175694556&t=board" target="_blank" rel="noopener">전문 보기 →</a>
+</div></div>
+</div>
+
+</div>
+
+<div class="cat-section" id="cat-소비">
+<h2>소비 및 유통 트렌드</h2>
+
+<div class="card">
+<div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+<div class="title-group">
+<a class="card-title-link" href="https://apps.some.co.kr/cases/20261124-bos3" target="_blank" rel="noopener" onclick="event.stopPropagation()">TREND CROSS 2026 도파민 사냥</a>
+<div class="card-meta"><span class="press">썸트렌드</span> · 2026-11-25</div>
+<div class="card-summary"><b>한줄요약</b>품절템을 찾아다니는 '재입고 사냥'이 1년 내내 이어졌지만, 결제로 이어진 곳은 편의점보다 다이소였다.</div>
+</div>
+<div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
+</div>
+<div class="preview"><div class="preview-inner">
+썸트렌드의 소셜 데이터(550억 건 이상), 모바일인덱스의 앱 사용 데이터(3400만명), 카드 결제 추정 데이터를 교차 분석한 결과, 재입고 확인과 품절템 찾기가 1년 내내 이어지는 소비 행동으로 자리 잡았다. 두쫀쿠(1월), 버터떡(3월), 헬로키티 굿즈(5월), 왁뿌볼(7월), 다이소 품절템(8월), 한정선 찹쌀떡(10월)처럼 인기 상품은 두 달 안팎마다 바뀌었고, 관련 언급량은 월평균 29% 늘어 10월 4만6088건으로 정점을 찍었다. 찾는 대상도 패션 한정판에서 굿즈·빵·디저트로, 장소는 편의점·이마트·다이소몰 등 생활 밀착 채널로 옮겨갔다.<br><br>화제성은 앱 방문으로 이어졌지만 결제까지는 브랜드별로 엇갈렸다. 세븐일레븐 앱 사용자는 1~10월 월평균 72% 늘어 10월 85만명으로 최고치를 기록했지만, 같은 기간 카드 결제는 2조5526억원으로 오히려 3.1% 줄었고 20대 이하 결제도 7.1% 감소했다. GS25는 결제가 4.5%, CU는 3.4% 늘었으나 각각의 앱 증가 폭(14%, 21%)에는 미치지 못했다. 앱을 여는 사람이 늘어도 결제가 그만큼 따라오지는 않은 셈이다.<br><br>다이소는 달랐다. 다이소 언급 중 '득템·꿀템·품절' 관련 언급이 월평균 80% 늘어 '가성비' 언급(+37%)을 앞섰고, 다이소몰 앱 사용자는 2025년 1월 253만명에서 2026년 10월 496만명으로 늘었다. 카드 결제도 18.6% 증가해 올리브영(12.8%)·컬리(12.6%)보다 빨랐다. 앱은 10대 여성(+45%), 결제는 60대 이상(+25.8%)이 가장 빠르게 늘어 관심층과 지출층이 달랐다는 점도 눈에 띈다.
+<br><br>
+<a class="read-more" href="https://apps.some.co.kr/cases/20261124-bos3" target="_blank" rel="noopener">전문 보기 →</a>
+</div></div>
+</div>
+
+<div class="card">
+<div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+<div class="title-group">
+<a class="card-title-link" href="https://www.opengo.center/news/articleView.html?idxno=41215" target="_blank" rel="noopener" onclick="event.stopPropagation()">2027 트렌드 종합분석</a>
+<div class="card-meta"><span class="press">열린정책뉴스</span> · 2026-11-27</div>
+<div class="card-summary"><b>한줄요약</b>트렌드 코리아 2027·가트너·주요 경제전망을 종합하면 2027년의 핵심은 'AI가 깔린 뒤 무엇을 고르고 통제할 것인가'로 요약된다.</div>
+</div>
+<div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
+</div>
+<div class="preview"><div class="preview-inner">
+서울대 소비트렌드분석센터의 『트렌드 코리아 2027』, 가트너의 '2027 10대 전략기술', 국내외 기관의 경제전망을 종합하면 2027년은 AI가 사회의 기본 인프라가 된 이후 무엇을 고르고 실행할지가 경쟁력을 좌우하는 해로 요약된다. 도구 자체보다 이를 다루는 사람의 안목과 통제력이 차이를 만든다는 진단이다.<br><br>『트렌드 코리아 2027』은 유행을 좇는 양떼에서 벗어나 스스로 판단해 먼저 움직이자는 '알파쉽(ALPHA SHEEP)'을 슬로건으로 내걸었다. 과잉 자극이 권태를 낳고 소비자는 모든 것을 저울질하는 상황에서 권태의 힘 살리기, 인간 고유의 '휴먼엣지' 안목 기르기, 일단 해보는 실행력을 처방으로 제시했다. 특히 중장년의 인생 전환기를 뜻하는 '하프시그널'을 독립 키워드로 꼽아 초고령사회 소비 주체가 중장년·은퇴세대로 이동하고 있음을 짚었다. 가트너는 10대 전략기술 중 4개를 AI 에이전트의 신원·권한·보안 등 '통제' 영역에 배치했다.<br><br>경제 측면에서는 주요 기관이 2027년 한국 성장률을 2.9~4.1%로 내다봤고, KDI는 전망치를 석 달 만에 2.2%에서 3.9%로 올렸다. 다만 반도체 의존도가 높아 AI 투자 조정 시 수출·투자·소비 전반에 충격이 번질 수 있고, 건설·내수 부진으로 헤드라인 성장률과 체감 경기의 간극이 커질 수 있다는 경고도 나왔다.
+<br><br>
+<a class="read-more" href="https://www.opengo.center/news/articleView.html?idxno=41215" target="_blank" rel="noopener">전문 보기 →</a>
+</div></div>
+</div>
+
+<div class="card">
+<div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+<div class="title-group">
+<a class="card-title-link" href="https://kbthink.com/savings/moneyclass/teens-convenience-store.html" target="_blank" rel="noopener" onclick="event.stopPropagation()">편의점 꿀조합, 10대 장바구니에 담긴 소비 심리를 열어봤어요</a>
+<div class="card-meta"><span class="press">KB Think</span> · 2026-11-27</div>
+<div class="card-summary"><b>한줄요약</b>10대는 하교·학원 시간대에 1회 평균 2761원의 소액 결제를 반복하며 SNS 유행 상품과 '꿀조합'을 놀이처럼 소비하고 있다.</div>
+</div>
+<div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
+</div>
+<div class="preview"><div class="preview-inner">
+10대 전용 카드 퍼핀의 8~10월 편의점 결제 데이터(약 102만 건)와 11월 설문(1500명)을 분석한 결과, 10대에게 편의점은 하교 후와 학원 전후 자연스럽게 들르는 일상 공간이었다. 결제의 63.2%가 오후 2~7시에 몰렸고, 평일 결제 건수가 주말보다 약 1.6배 많았다. 선호 편의점은 CU와 GS25가 근소한 차이로 1·2위였으며, 네 브랜드 모두 선택 이유 1위는 '가까워서'로 점포 수 순위와 선호도가 일치했다.<br><br>지출은 작고 잦았다. 1회 평균 결제액은 2761원으로 10건 중 9건이 5000원 이하였고, 3개월간 1인당 평균 14.3회, 3만9500원을 썼다. 하루 두 번 이상 결제한 이용자는 58.5%였다. 구매 품목은 간식(47.9%)과 간편식(32.8%)이 80%를 넘었고, 상품을 고를 때 저렴한 가격과 1+1·2+1 할인을 중시한다는 응답이 67.3%였다.<br><br>SNS 영향력도 컸다. SNS에서 본 편의점 상품을 실제로 구매한 비율은 62.7%였고 틱톡·쇼츠·릴스가 주요 발견 경로였다. 불닭볶음면과 치즈, 참치마요 삼각김밥 등을 조합한 '꿀조합'이 자주 언급됐는데, 전문가는 편의점이 제품을 원하는 방식으로 변형해 즐기는 '모디슈머' 역량을 키우는 실험장이자 적은 비용으로 주도적 소비를 연습하는 공간이라고 분석했다.
+<br><br>
+<a class="read-more" href="https://kbthink.com/savings/moneyclass/teens-convenience-store.html" target="_blank" rel="noopener">전문 보기 →</a>
+</div></div>
+</div>
+
+</div>
+
+<div class="cat-section" id="cat-ai">
+<h2>AI 및 리테일 테크</h2>
+
+<div class="card">
+<div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+<div class="title-group">
+<a class="card-title-link" href="https://zdnet.co.kr/view/?no=20261127083334" target="_blank" rel="noopener" onclick="event.stopPropagation()">[AI는 지금] 연말 대목 잡아라…빅테크 'AI 쇼핑' 전쟁</a>
+<div class="card-meta"><span class="press">지디넷코리아</span> · 2026-11-27</div>
+<div class="card-summary"><b>한줄요약</b>연말 쇼핑 대목을 맞아 구글·메타·아마존·오픈AI가 AI 기반 상품 검색과 구매 기능을 앞다퉈 강화하며 커머스·광고 주도권 경쟁을 벌이고 있다.</div>
+</div>
+<div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
+</div>
+<div class="preview"><div class="preview-inner">
+글로벌 빅테크가 연말 쇼핑 성수기를 맞아 AI 쇼핑 기능을 대폭 강화하고 있다. 어도비는 올해 연말 미국 온라인 소매 사이트로 들어오는 AI 경유 트래픽이 지난해의 두 배를 넘을 것으로 봤고, 맥킨지는 검색부터 구매까지 돕는 AI 에이전트가 2030년 미국에서 1조 달러 규모 경제활동을 만들어낼 것으로 예측했다. 베인앤드컴퍼니 조사에서는 미국 소비자 약 4분의 1이 AI 플랫폼에서 쇼핑을 시작할 계획이라고 답했다.<br><br>기업별 전략은 엇갈린다. 구글은 여러 소매업체 상품을 하나의 장바구니에 담고 가격 인하 알림을 받는 '유니버설 카트'를 출시하며 광고 수익에 무게를 두고 있다. 메타는 AI 에이전트 '뮤즈'로 산 상품이 90일 이내 더 싸지면 건당 최대 500달러를 보상하는 가격 보호 기능을 제공하며 거래 수수료 모델을 구상 중이다. 아마존은 자체 서비스 '알렉사 포 쇼핑'에 문자 기반 상품 비교 기능을 시험하며 자사 플랫폼 안의 AI 쇼핑에 집중하고, 오픈AI는 주간 이용자 12억명을 기반으로 광고 시장 영향력을 키우고 있다.<br><br>AI 쇼핑 확산은 미국 디지털 광고 지출(4180억 달러)의 약 3분의 2를 차지하는 기존 광고 구조에도 위협이 된다. 다만 영국 휴먼포워드 조사에서 주요 소매업체와 브랜드의 절반가량이 AI 에이전트를 통한 자사 사이트 쇼핑을 허용하지 않아, 대중화를 위한 과제도 남아 있다. 업계는 이번 연말 시즌이 AI 쇼핑 전략의 성패를 가르는 시험대가 될 것으로 보고 있다.
+<br><br>
+<a class="read-more" href="https://zdnet.co.kr/view/?no=20261127083334" target="_blank" rel="noopener">전문 보기 →</a>
+</div></div>
+</div>
+
+<div class="card">
+<div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+<div class="title-group">
+<a class="card-title-link" href="https://www.viva100.com/article/20261126501091" target="_blank" rel="noopener" onclick="event.stopPropagation()">"고정비 낮추고 주문액 높였다" 홈쇼핑, 촬영·섭외 없는 'AI 방송' 대세</a>
+<div class="card-meta"><span class="press">브릿지경제</span> · 2026-11-27</div>
+<div class="card-summary"><b>한줄요약</b>홈쇼핑·라이브커머스 업계가 쇼호스트 섭외와 촬영을 생성형 AI로 대체하는 'AI 방송'을 확대하며 제작비를 줄이고 주문 성과까지 끌어올리고 있다.</div>
+</div>
+<div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
+</div>
+<div class="preview"><div class="preview-inner">
+쇼핑 방송 제작 방식이 AI 중심으로 바뀌고 있다. 그동안 홈쇼핑 방송에는 쇼호스트 섭외, 촬영팀 운영, 스튜디오 대관, 인서트 영상 제작 등 적지 않은 고정비가 들었지만, AI 방송은 이 가운데 상당 부분을 생성형 AI로 대체해 제작 비용과 시간을 줄일 수 있다. 실제 방송에서 주문 실적과 조회수 성과까지 확인되면서 업계의 도입 경쟁이 본격화됐다.<br><br>SK스토아는 27일 대표 AI 쇼호스트 '아이사'와 실제 쇼호스트의 협업 방송을 처음 선보인다. 미리 구성된 내용을 전달하던 방식에서 벗어나 스튜디오에서 사람과 AI가 대화를 주고받으며 상품을 판매하는 형태다. 회사는 2024년 7월 주요 고객층인 5060 여성에 맞춘 3D AI 쇼호스트를 도입했고, 지난해 9월 실시간 메시지에 맞춰 음성과 입 모양을 생성하는 기능을 더했다. 현대홈쇼핑은 쇼호스트와 촬영 없이 방송 전체를 AI로 만드는 업계 최초의 100% AI 방송에 도전해, 산지 토양 상태나 유통 과정처럼 촬영하기 어려운 장면을 화면으로 구현했다. 시험 방송에서 협력사의 샘플 준비·인서트 영상 비용은 80% 이상 줄었고 매출은 목표의 120%를 달성했다.<br><br>롯데홈쇼핑은 2024년 가상 쇼호스트 '루시'의 패션 프로그램 '루시톡라이브'를 론칭해 누적 주문액 약 500억원, 동시간대 대비 50% 높은 주문 실적을 기록했다. 모바일 '엘라이브'에서는 PD와 AI가 함께 진행하는 'AI 미숙씨의 똑똑한 쇼핑'이 4회 만에 누적 조회수 10만회를 넘었고, 지난해 11월 이후 가전 카테고리 주문액이 3배 이상 늘었다. 11번가는 1일 '그랜드십일절 오프닝쇼'에서 AI 쇼호스트 3명의 미션 경쟁과 실시간 투표를 진행해 올해 평균보다 132% 많은 30만명의 시청자를 모았고, 선정된 '온세'가 9일 뷰티 라이브로 활동을 시작했다. 업계는 초기 구축비가 들지만 대관료·인건비·장비 비용을 크게 줄일 수 있으며, 아직 사람을 완전히 대체하긴 어렵지만 머지않아 실제 사람과 구별하기 어려운 수준에 이를 것으로 내다봤다.
+<br><br>
+<a class="read-more" href="https://www.viva100.com/article/20261126501091" target="_blank" rel="noopener">전문 보기 →</a>
+</div></div>
+</div>
+
+<div class="card">
+<div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+<div class="title-group">
+<a class="card-title-link" href="https://www.sedaily.com/article/20119038" target="_blank" rel="noopener" onclick="event.stopPropagation()">뮤즈에 말하면 월마트가 담는데…아마존은 왜 막았을까[박시진의 글로벌 픽]</a>
+<div class="card-meta"><span class="press">서울경제</span> · 2026-11-26</div>
+<div class="card-summary"><b>한줄요약</b>월마트가 메타의 AI 에이전트 '뮤즈'에 매장을 개방해 블랙프라이데이 상품을 대화로 구매하게 한 반면, 아마존은 외부 AI의 대리 구매를 차단하며 상반된 전략을 택했다.</div>
+</div>
+<div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
+</div>
+<div class="preview"><div class="preview-inner">
+월마트가 메타의 AI 에이전트 '뮤즈'와 손잡고 블랙프라이데이 할인 상품을 뮤즈를 통해 구매할 수 있게 했다. 연결 고리는 10월 공개한 '에이전트 게이트웨이'로, 뮤즈와 월마트 온라인 매장을 직접 잇는 시스템이며 향후 다른 AI 플랫폼에도 개방할 예정이다. 소비자는 뮤즈 앱에서 월마트 계정으로 로그인한 뒤 말로 요청하면 상품 검색과 가격 비교, 장바구니 담기까지 할 수 있다.<br><br>개인정보와 통제 장치도 마련했다. 뮤즈는 월마트 구매 이력이나 개인정보에 접근할 수 없고, 소비자는 지출 한도를 정하거나 구매 전 승인을 요구하고 에이전트가 넣은 주문을 검토할 수 있다. 월마트는 자체 쇼핑 어시스턴트 '스파키'에도 손글씨 목록을 장바구니로 바꾸는 기능, 사진·음성 검색, 매장 진열 위치 안내 등을 더했다.<br><br>반면 아마존은 9월부터 뮤즈 같은 외부 AI 에이전트의 대리 구매를 막았다. 메타가 사전 동의를 구하지 않았고 뮤즈가 스스로를 AI 에이전트로 밝히지 않았으며, 고객 계정과 데이터 접근 문제가 우려된다는 이유다. 기사는 아마존의 실제 우려가 고객 접점과 상품 노출 주도권을 외부 AI에 빼앗기는 데 있다고 분석했다. 인스타카트도 뮤즈와 제휴하는 등 유통업계가 AI 에이전트 중심으로 재편되는 가운데, 월마트의 개방과 아마존의 차단 중 어느 쪽이 성과를 낼지는 블랙프라이데이 이후 판가름 날 전망이다.
+<br><br>
+<a class="read-more" href="https://www.sedaily.com/article/20119038" target="_blank" rel="noopener">전문 보기 →</a>
+</div></div>
+</div>
+
+<div class="card">
+<div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+<div class="title-group">
+<a class="card-title-link" href="https://www.edaily.co.kr/News/Read?newsId=01607206645649984&mediaCodeNo=257" target="_blank" rel="noopener" onclick="event.stopPropagation()">소비자 절반 'AI 추천 제품 사봤다'…쇼핑 판도가 바뀐다</a>
+<div class="card-meta"><span class="press">이데일리</span> · 2026-11-27</div>
+<div class="card-summary"><b>한줄요약</b>생성형 AI 이용자의 85%가 쇼핑에 AI를 활용하고 절반은 AI가 추천한 제품을 실제로 구매하는 등 검색 중심 쇼핑이 AI 추천 중심으로 바뀌고 있다.</div>
+</div>
+<div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
+</div>
+<div class="preview"><div class="preview-inner">
+생성형 AI 이용자 두 명 중 한 명은 AI가 추천하거나 언급한 제품을 실제로 구매한 것으로 나타났다. CJ메조미디어가 27일 발간한 '2027 광고·마케팅 트렌드 리포트'에서 서울과 5대 광역시 만 15~59세 300명을 조사한 결과, 생성형 AI 이용 경험자의 85%가 상품 탐색이나 구매 과정에서 AI를 활용했고 50%가 AI 추천 제품을 샀다. 정보 탐색 수단 비중도 기존 검색엔진 대 생성형 AI가 56 대 44로 나타났다.<br><br>활용 방식은 제품 기본 정보 확인(54%)이 가장 많았고, 상황을 설명하고 추천받기(39%), 장단점 비교(36%), 구매 여부 판단(29%) 순이었다. 직접 검색어를 넣고 여러 후기를 비교하던 방식에서, 예산과 취향을 문장으로 설명하면 AI가 후보를 추려주는 방식으로 쇼핑 행태가 바뀌고 있다. 챗GPT는 비교·이미지 탐색 기능을, 구글은 검색과 제미나이를 잇는 쇼핑 경험을, 네이버는 쇼핑·플레이스 데이터를 연계한 추천·구매 기능을 강화하고 있다.<br><br>리포트는 AI가 주문·결제·반품까지 처리하는 에이전틱 커머스가 확산할 것으로 내다봤다. 기업에는 기존 광고와 AI 플랫폼 광고를 병행하면서, 브랜드 특징과 객관적 성능 자료를 AI가 인용하기 쉬운 형태로 제공하는 생성형 엔진 최적화(GEO), 가격·재고·배송 정보의 최신화, AI 답변 속 브랜드 언급·추천 빈도 같은 새로운 성과 지표 관리가 요구된다고 분석했다.
+<br><br>
+<a class="read-more" href="https://www.edaily.co.kr/News/Read?newsId=01607206645649984&mediaCodeNo=257" target="_blank" rel="noopener">전문 보기 →</a>
+</div></div>
+</div>
+
+</div>
+
+<div class="cat-section" id="cat-정책">
+<h2>유통 관련 정책 및 규제</h2>
+
+<div class="card">
+<div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+<div class="title-group">
+<a class="card-title-link" href="https://www.newsis.com/view/NISX20261128_0003887094" target="_blank" rel="noopener" onclick="event.stopPropagation()">기울어진 운동장 위 대형마트…이커머스에 치이고 식자재마트에 쫓기고[대형마트 재편②]</a>
+<div class="card-meta"><span class="press">뉴시스</span> · 2026-11-29</div>
+<div class="card-summary"><b>한줄요약</b>홈플러스 재휴업을 계기로 온라인 비중 60% 시대에 대형마트만 묶어둔 영업 규제를 풀자는 주장과, 식자재마트까지 규제를 강화하자는 반론이 맞서고 있다.</div>
+</div>
+<div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
+</div>
+<div class="preview"><div class="preview-inner">
+기업회생 중인 홈플러스가 상품 수급 차질로 전국 67개 대형마트 점포의 영업을 임시 중단하면서, 대형마트를 둘러싼 규제가 유통업계에서 다시 거론되고 있다. 산업통상부 집계에 따르면 10월 주요 유통업체 매출에서 온라인 비중은 60.3%였고 대형마트는 7.7%에 그쳤다. 온라인 비중은 2021년 52.1%에서 2025년 59%로 높아진 반면 대형마트는 같은 기간 15.1%에서 9.8%로 줄었다. 2020~2025년 온라인 주요 11개사가 연평균 12.8% 성장하는 동안 대형마트 3사는 연평균 4.4% 역성장했다.<br><br>KDI는 1인당 온라인 지출이 1% 늘 때 대형마트 매출이 0.264% 줄어든다고 분석해, 두 채널이 같은 수요를 두고 직접 경쟁한다고 봤다. 업계는 온라인 장보기의 일상화, 1인 가구의 소량 구매, 고물가 속 가격 비교 소비를 부진 원인으로 꼽는다. 대형마트는 2010년 전통시장 인근 출점을 막는 등록제한, 2012년 의무휴업과 심야 영업 금지 등 영업제한을 받아 현재 월 2회 의무휴업과 자정 이후 영업 금지를 지키고 있다. 반면 매장 면적 3000㎡ 기준에 걸리지 않는 일부 식자재마트는 규제 밖에서 성장해, 장보고식자재마트·세계로마트·식자재왕마트 푸디스트 3개사의 법인 매출 합은 1조5000억원을 넘었다.<br><br>KDI는 의무휴업일을 평일로 바꾼 지역에서 대형마트 매출은 늘었지만 전통시장 매출이 의미 있게 줄었다는 근거는 확인되지 않았다며, 지자체가 주말 소비 집중도와 온라인 비중을 고려해 평일 전환을 검토할 필요가 있다고 제언했다. 마트 업계는 형평성을 잃은 낡은 규제를 풀어야 골목상권도 함께 산다고 주장하는 반면, 소상공인 단체와 전통시장 상인은 규제 완화가 생존 기반을 위협한다며 대형 식자재마트를 규제 대상에 포함하는 등 법을 오히려 강화해야 한다고 맞선다. 국회에 여러 개정안이 발의돼 있지만 논의는 진전되지 않고 있다.
+<br><br>
+<a class="read-more" href="https://www.newsis.com/view/NISX20261128_0003887094" target="_blank" rel="noopener">전문 보기 →</a>
+</div></div>
+</div>
+
+<div class="card">
+<div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+<div class="title-group">
+<a class="card-title-link" href="https://www.mydaily.co.kr/page/view/2026112619211866152" target="_blank" rel="noopener" onclick="event.stopPropagation()">공정위 "내달 가맹점 단체 등록제 시행…내년 10월 유통 대금 지급기한 35일로 단축"</a>
+<div class="card-meta"><span class="press">마이데일리</span> · 2026-11-26</div>
+<div class="card-summary"><b>한줄요약</b>공정위가 12월 31일 가맹점 단체 등록제를 시행하고, 내년 10월부터 대규모 유통업자의 납품대금 지급기한을 60일에서 35일로 줄인다.</div>
+</div>
+<div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
+</div>
+<div class="preview"><div class="preview-inner">
+공정거래위원회가 다음 달 가맹점 단체 등록제를 도입하고, 내년 10월부터는 대규모 유통업자의 납품대금 지급기한을 35일로 줄인다. 주병기 공정거래위원장은 26일 중소기업중앙회에서 김기문 중소기업중앙회장과 업종별 협동조합 이사장 등이 참석한 '중소기업 현장 소통 간담회'를 열고 이 같은 갑을 분야 제도 개선 일정을 공개했다.<br><br>개정 가맹사업법에 따라 12월 31일부터 가맹점 단체 등록제가 시행되며, 가맹본부에는 등록된 단체와 거래조건을 협의할 의무가 생긴다. 내년 10월에는 중소 납품업체의 자금 부담을 덜기 위해 개정 대규모유통업법을 시행해 대금 지급기한을 기존 60일에서 35일로 대폭 단축한다. 하도급 분야에서는 지난 8월부터 하도급대금 연동제 적용 대상이 연료·전기 등 에너지 비용까지 확대됐고, 하도급대금 지급기한 단축 방안도 관계 부처와 논의 중이다.<br><br>기술탈취 분야에서는 내년 9월부터 피해 기업의 입증 부담을 덜어주는 법원 자료 제출 의무제가 도입된다. 주 위원장은 입증 부담이 줄어들면 2024년부터 시행 중인 5배 징벌적 손해배상제와 함께 억제 효과와 피해 구제가 강화될 것이라고 강조했다. 아울러 현행 20억원 한도인 과징금을 100억원까지 5배 확대하는 등 법 집행도 강화하겠다고 밝혔다.
+<br><br>
+<a class="read-more" href="https://www.mydaily.co.kr/page/view/2026112619211866152" target="_blank" rel="noopener">전문 보기 →</a>
+</div></div>
+</div>
+
+</div>
+
+<div class="cat-section" id="cat-경제">
+<h2>경제 일반</h2>
+
+<div class="card">
+<div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+<div class="title-group">
+<a class="card-title-link" href="https://www.econovill.com/news/articleView.html?idxno=758296" target="_blank" rel="noopener" onclick="event.stopPropagation()">증시 조정·대출금리 상승에 소비심리 위축…7개월 만에 최저</a>
+<div class="card-meta"><span class="press">이코노믹리뷰</span> · 2026-11-24</div>
+<div class="card-summary"><b>한줄요약</b>11월 소비자심리지수가 103.1로 2.3포인트 떨어지며 증시 조정과 대출금리 상승 영향으로 7개월 만의 최저치를 기록했다.</div>
+</div>
+<div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
+</div>
+<div class="preview"><div class="preview-inner">
+한국은행이 24일 발표한 '2026년 11월 소비자동향조사'에서 소비자심리지수(CCSI)는 103.1로 전월보다 2.3포인트 하락했다. 9월 반등 뒤 10월(-1.2포인트)에 이어 두 달 연속 내렸으며, 하락 폭은 더 커져 4월(99.2) 이후 7개월 만에 가장 낮은 수준이다. 한은은 국내외 증시 조정과 대출금리 상승으로 경기를 비관적으로 보는 응답이 늘었다고 설명했다.<br><br>세부적으로 현재생활형편 CSI는 91로 2포인트, 현재경기판단 CSI는 78로 4포인트 떨어졌다. 현재가계저축 CSI는 4포인트 하락해 2020년 4월 이후 가장 큰 낙폭을 보였는데, 한은은 주가 하락 영향이 컸다고 분석했다. 취업기회전망 CSI는 청년 고용 부진과 AI로 일자리가 줄 수 있다는 우려가 반영돼 83으로 낮아졌고, 주택가격전망 CSI도 118로 6포인트 하락했다.<br><br>물가 인식은 다소 안정됐다. 향후 1년 기대인플레이션율은 2.6%로, 4개월간 유지되던 2.7%에서 0.1%포인트 내려갔다. 국제유가 하락과 정부의 물가안정 대책이 영향을 준 것으로 풀이된다. 향후 물가 상승 요인으로는 석유류(49.7%), 공공요금(34.8%), 농·축·수산물(33.3%)이 꼽혔다.
+<br><br>
+<a class="read-more" href="https://www.econovill.com/news/articleView.html?idxno=758296" target="_blank" rel="noopener">전문 보기 →</a>
+</div></div>
+</div>
+
+<div class="card">
+<div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+<div class="title-group">
+<a class="card-title-link" href="https://www.fnnews.com/news/202611300756483110" target="_blank" rel="noopener" onclick="event.stopPropagation()">[속보] 10월 산업생산 2.1%↓... 소비·투자까지 '트리플 감소'</a>
+<div class="card-meta"><span class="press">파이낸셜뉴스</span> · 2026-11-30</div>
+<div class="card-summary"><b>한줄요약</b>10월 생산·소비·투자가 한 달 만에 모두 감소로 돌아섰고 소매판매는 4.2% 줄어 내수 부진 우려가 커졌다.</div>
+</div>
+<div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
+</div>
+<div class="preview"><div class="preview-inner">
+국가데이터처가 30일 발표한 '2026년 10월 산업활동동향'에 따르면 국내 생산·소비·투자가 모두 감소했다. 9월에는 세 지표가 모두 늘어났지만 한 달 만에 일제히 꺾였다. 전산업 생산지수는 120.3으로 전월보다 2.1% 줄었으며, 8월(-1.2%)과 9월(+3.2%)에 이어 다시 감소로 돌아섰다.<br><br>광공업 생산은 전자부품이 6.5% 늘었지만 반도체(-7.4%)와 자동차(-5.3%)가 줄며 3.6% 감소했다. 서비스업 생산도 1.6% 줄었는데, 도소매(-6.3%)와 전문·과학·기술(-5.7%)의 하락이 컸다.<br><br>소비를 보여주는 소매판매액지수는 4.2% 감소했다. 음식료품 등 비내구재(-2.6%), 통신기기·컴퓨터 등 내구재(-5.9%), 의복 등 준내구재(-6.6%) 모두 판매가 줄었다. 투자 쪽에서는 설비투자가 기계류 감소로 0.9% 줄었고, 건설기성은 건축(-4.5%)과 토목(-8.0%)이 모두 줄어 5.6% 감소했다.
+<br><br>
+<a class="read-more" href="https://www.fnnews.com/news/202611300756483110" target="_blank" rel="noopener">전문 보기 →</a>
+</div></div>
+</div>
+
+</div>
+
+<div class="cat-section" id="cat-해외">
+<h2>해외 유통 트렌드</h2>
+
+<div class="card">
+<div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+<div class="title-group">
+<a class="card-title-link" href="https://www.newsis.com/view/NISX20261125_0003882389" target="_blank" rel="noopener" onclick="event.stopPropagation()">"하루 1800병 척척"…日 편의점, 음료 진열하는 AI 로봇 도입</a>
+<div class="card-meta"><span class="press">뉴시스</span> · 2026-11-26</div>
+<div class="card-summary"><b>한줄요약</b>일본 패밀리마트가 2027년 1월부터 하루 최대 1800병을 진열하는 AI 음료 보충 로봇을 전국 희망 점포에 순차 도입한다.</div>
+</div>
+<div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
+</div>
+<div class="preview"><div class="preview-inner">
+일본 대형 편의점 체인 패밀리마트가 AI 기반 음료 진열 로봇을 본격 도입한다. 일본 제이캐스트 뉴스에 따르면 패밀리마트는 음료 보충 로봇 'TX 고스트(TX GHOST)'와 디지털 재고 선반 '스마트 셸프'를 2027년 1월부터 전국 희망 점포에 순차적으로 적용할 예정이다.<br><br>로봇은 24시간 가동되며 하루 최대 1800병의 음료를 진열할 수 있다. 자체 AI가 점포별 판매 실적을 분석해 잘 팔리는 상품을 우선 진열함으로써 재고 부족으로 판매 기회를 놓치는 상황을 줄인다. 함께 도입되는 디지털 재고 선반은 어떤 상품이 어디에 몇 개 있는지 자동으로 파악하고 필요한 수량을 AI로 산출하며, 여러 상품을 섞어 보관할 수 있어 별도의 재고 정리가 필요 없다.<br><br>기존에는 직원이 납품된 음료를 냉장 재고 선반에 정리한 뒤 판매대를 수시로 확인하며 채워야 했지만, 앞으로는 재고 선반에 음료를 넣기만 하면 진열은 로봇이 맡는다. 회사 측은 음료 보충 작업 시간을 약 70% 줄일 수 있다고 설명했다. 패밀리마트는 2020년부터 로봇 개발사 텔렉시스턴스와 공동 연구를 진행하며 실제 매장 실증을 거듭해 왔다.
+<br><br>
+<a class="read-more" href="https://www.newsis.com/view/NISX20261125_0003882389" target="_blank" rel="noopener">전문 보기 →</a>
+</div></div>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+<footer>GS Retail · 지속가능경영부문 · 커뮤니케이션팀</footer>
+
+<script>
+document.querySelectorAll('.sidebar-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+    const target = item.dataset.target;
+    document.querySelectorAll('.cat-section').forEach(sec => {
+      sec.style.display = (target === 'all' || sec.id === target) ? '' : 'none';
+    });
+    document.querySelector('.main-content').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+</script>
+
+</body>
+</html>
