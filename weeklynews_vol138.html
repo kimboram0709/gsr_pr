@@ -1,10 +1,12 @@
-<html lang="ko"><head>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Weekly News &amp; Insights Vol.138</title>
+<title>Weekly News & Insights Vol.138</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#1F2A44; --navy-dark:#141B2E; --gold:#C9A227; --gold-light:#E8C766;
@@ -91,11 +93,11 @@ footer{text-align:center; padding:32px 0 0; color:var(--text-sub); font-size:12.
 
 <div class="banner">
 <div class="icon-strip">
-<svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.6"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 8H6"></path><circle cx="9" cy="20" r="1.4" fill="#E8C766"></circle><circle cx="17" cy="20" r="1.4" fill="#E8C766"></circle></svg>
-<svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.6"><rect x="1" y="7" width="13" height="9"></rect><path d="M14 10h4l3 3v3h-7z"></path><circle cx="6" cy="18" r="1.6" fill="#E8C766"></circle><circle cx="17" cy="18" r="1.6" fill="#E8C766"></circle></svg>
-<svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.6"><path d="M4 19V5l6 3 6-3 4 2v12"></path><path d="M4 19h16M10 8v11M16 5v11"></path></svg>
-<svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
-<svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.6"><path d="M3 17l5-5 4 4 8-8"></path><path d="M15 8h5v5"></path></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.6"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="9" cy="20" r="1.4" fill="#E8C766"/><circle cx="17" cy="20" r="1.4" fill="#E8C766"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.6"><rect x="1" y="7" width="13" height="9"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="1.6" fill="#E8C766"/><circle cx="17" cy="18" r="1.6" fill="#E8C766"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.6"><path d="M4 19V5l6 3 6-3 4 2v12"/><path d="M4 19h16M10 8v11M16 5v11"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.6"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg>
 </div>
 <div class="brand-row"><span class="logo-chip"><img src="data:image/png;base64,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" alt="GS Retail"></span></div>
 <h1>Weekly News &amp; Insights</h1>
@@ -106,7 +108,7 @@ footer{text-align:center; padding:32px 0 0; color:var(--text-sub); font-size:12.
 <div class="section-title">5분 리포트</div>
 <div class="video-block">
 <div class="video-thumb" id="video-thumb" onclick="playInlineVideo()" role="button" tabindex="0" aria-label="영상 재생">
-<img src="https://drive.google.com/thumbnail?id=1RJMQyc1HokYRx6FY5CZxxkeYXZ8AAi5v&amp;sz=w1000" alt="이번 주 영상 썸네일">
+<img src="https://drive.google.com/thumbnail?id=1RJMQyc1HokYRx6FY5CZxxkeYXZ8AAi5v&sz=w1000" alt="이번 주 영상 썸네일">
 <span class="play"></span>
 </div>
 </div>
@@ -121,35 +123,35 @@ function playInlineVideo() {
 <div class="summary-block">
 <div class="summary-grid">
 <div class="summary-card">
-<span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8"><path d="M4 19V5l6 3 6-3 4 2v12"></path><path d="M4 19h16M10 8v11M16 5v11"></path></svg></span>
+<span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8"><path d="M4 19V5l6 3 6-3 4 2v12"/><path d="M4 19h16M10 8v11M16 5v11"/></svg></span>
 <div>
 <h3>① 출점 경쟁에서 '점포의 질' 경쟁으로</h3>
 <p>편의점 4사는 출점을 줄이고 우량점에 집중해 1~9월 영업이익을 32% 늘렸고, 퀵커머스 확산으로 SSM이 근거리 배송 거점으로 떠오르면서 유통사들이 조직 정비와 가맹 확대에 나섰습니다.</p>
 </div>
 </div>
 <div class="summary-card">
-<span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 8H6"></path><circle cx="9" cy="20" r="1.4" fill="#E8C766"></circle><circle cx="17" cy="20" r="1.4" fill="#E8C766"></circle></svg></span>
+<span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="9" cy="20" r="1.4" fill="#E8C766"/><circle cx="17" cy="20" r="1.4" fill="#E8C766"/></svg></span>
 <div>
 <h3>② 오프라인 양극화 심화와 업태 재편</h3>
 <p>반도체 호황의 과실이 상위 소비로 쏠리는 '1대 9 초양극화' 속에 백화점·온라인·편의점은 성장했지만 대형마트는 9분기 연속 역성장했으며, 홈플러스 이탈 수요가 이커머스·SSM·식자재마트로 흩어지면서 대형마트는 초저가 소형 매장과 PB로 돌파구를 찾고 있습니다.</p>
 </div>
 </div>
 <div class="summary-card">
-<span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2"></rect><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"></path><circle cx="12" cy="12" r="2.5"></circle></svg></span>
+<span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><circle cx="12" cy="12" r="2.5"/></svg></span>
 <div>
 <h3>③ AI 비서와 영상이 '쇼핑의 입구'가 되고 있습니다</h3>
 <p>미국 사이버먼데이에서 AI 경유 유입이 91% 늘고 구매 전환율이 72% 높게 나타났으며, 국내에서는 쿠팡·네이버의 외부 AI 차단과 G마켓·올리브영 등의 개방으로 대응이 갈렸고 유튜브 쇼핑 같은 발견형 커머스도 빠르게 커지고 있습니다.</p>
 </div>
 </div>
 <div class="summary-card">
-<span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8"><path d="M3 17l5-5 4 4 8-8"></path><path d="M15 8h5v5"></path></svg></span>
+<span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg></span>
 <div>
 <h3>④ 소비는 위축, 지갑은 '정서·뷰티'로</h3>
 <p>10월 소매판매가 6년 만에 최대 폭(-4.2%)으로 줄고 근원물가는 2.9%로 높아진 가운데, 2030의 '유스텔지어' 소비와 온라인 화장품 거래(+13.3%)처럼 정서적 만족과 재구매가 강한 카테고리로 수요가 몰리고 있습니다.</p>
 </div>
 </div>
 <div class="summary-card wide">
-<span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8"><path d="M12 3v3M6 8l-3 6a3 3 0 0 0 6 0l-3-6zM18 8l-3 6a3 3 0 0 0 6 0l-3-6zM4 21h16M12 6L6 8M12 6l6 2"></path></svg></span>
+<span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8"><path d="M12 3v3M6 8l-3 6a3 3 0 0 0 6 0l-3-6zM18 8l-3 6a3 3 0 0 0 6 0l-3-6zM4 21h16M12 6L6 8M12 6l6 2"/></svg></span>
 <div>
 <h3>⑤ 공정위, 가맹·담합 규율 강화</h3>
 <p>이달 말부터 가맹본부의 점주단체 협의 의무가 시행되고 반복 담합 기업 퇴출 법안도 논의되고 있어, 가맹 중심 유통업체의 본부·점주 관계 관리 부담이 커질 전망입니다.</p>
@@ -157,7 +159,7 @@ function playInlineVideo() {
 </div>
 </div>
 <div class="implications">
-<h3 class="label"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="1.8"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.3 1 2.1V16h6v-.4c0-.8.4-1.5 1-2.1A6 6 0 0 0 12 3z"></path></svg>사업 시사점</h3>
+<h3 class="label"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="1.8"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.3 1 2.1V16h6v-.4c0-.8.4-1.5 1-2.1A6 6 0 0 0 12 3z"/></svg>사업 시사점</h3>
 <ol>
 <li><b>AI 에이전트 시대의 상품 정보 정비</b> — AI가 상품을 비교·추천하는 비중이 커지는 만큼, 가격·재고·배송 정보를 AI가 정확히 읽을 수 있도록 구조화하고, 외부 AI 에이전트에 어디까지 문을 열지 기준을 미리 정해 둘 필요가 있습니다.</li>
 <li><b>점포를 '배송·체험 거점'으로 재정의</b> — 근거리 즉시배송 수요와 오프라인 체험 수요가 동시에 커지고 있어, 점포 수 확대보다 점포별 배송 거점 기능과 체류형 콘텐츠를 강화해 점포당 생산성을 높이는 방향이 유효합니다.</li>
@@ -230,7 +232,7 @@ function playInlineVideo() {
 </div></div>
 </div>
 
-<div class="card open">
+<div class="card">
 <div class="card-head" onclick="this.parentElement.classList.toggle('open')">
 <div class="title-group">
 <a class="card-title-link" href="http://www.nexteconomy.co.kr/news/articleView.html?idxno=25794" target="_blank" rel="noopener" onclick="event.stopPropagation()">2026 유통업계 결산: 양극화 2.0</a>
@@ -240,7 +242,7 @@ function playInlineVideo() {
 <div class="toggle-icon">미리보기<span class="arrow">▾</span></div>
 </div>
 <div class="preview"><div class="preview-inner">
-2026년 국내 유통은 전체 규모가 커졌지만 업태 간 격차는 더 벌어졌다. 주요 유통업체(오프라인 15개사, 온라인 11개사)의 상반기 매출은 전년보다 7.3% 늘었고, 오프라인은 6.2%, 온라인은 8.1% 증가했다. 소비자심리지수 개선과 상반기 방한 외국인 증가(883만명→1071만명)가 성장을 이끌었다.<br><br>업태별로 보면 백화점 3사 매출이 20.1% 뛰었고 명품·해외브랜드는 30.8% 늘었다. 환율 상승으로 외국인 쇼핑 수요가 백화점으로 옮겨온 영향이 컸다. 편의점은 음료·즉석식품과 1인 가구용 초저가 상품 덕에 3.7% 성장하며 지난해 역성장에서 벗어났다. 반면 대형마트는 상반기 매출이 7.3% 줄어 2024년 2분기 이후 9분기 연속 역성장했고, 전체 유통에서 차지하는 비중은 8.5%까지 낮아졌다. SSM도 6.6% 감소했다.<br><br>식품 장보기 채널 이동도 뚜렷하다. 상반기 식품 매출은 온라인이 11.0% 늘어난 반면 오프라인은 0.5% 줄었다. 새벽배송과 배달 플랫폼의 도심 소형 물류거점(MFC)을 활용한 15~30분 배송이 신선식품 수요까지 흡수하고 있다. 외국인 소비 역시 면세점 중심에서 백화점, 올리브영 같은 H&amp;B 매장, 편의점으로 분산됐다.<br><br>증권가는 실적의 차이를 외형보다 고정비 통제력과 이익의 질에서 찾았다. 전문가들은 오프라인이 살아남으려면 점포를 소형 물류거점으로 바꾸는 작업과 온라인이 따라 할 수 없는 체험 공간 구축을 함께 추진해야 한다고 조언했다.
+2026년 국내 유통은 전체 규모가 커졌지만 업태 간 격차는 더 벌어졌다. 주요 유통업체(오프라인 15개사, 온라인 11개사)의 상반기 매출은 전년보다 7.3% 늘었고, 오프라인은 6.2%, 온라인은 8.1% 증가했다. 소비자심리지수 개선과 상반기 방한 외국인 증가(883만명→1071만명)가 성장을 이끌었다.<br><br>업태별로 보면 백화점 3사 매출이 20.1% 뛰었고 명품·해외브랜드는 30.8% 늘었다. 환율 상승으로 외국인 쇼핑 수요가 백화점으로 옮겨온 영향이 컸다. 편의점은 음료·즉석식품과 1인 가구용 초저가 상품 덕에 3.7% 성장하며 지난해 역성장에서 벗어났다. 반면 대형마트는 상반기 매출이 7.3% 줄어 2024년 2분기 이후 9분기 연속 역성장했고, 전체 유통에서 차지하는 비중은 8.5%까지 낮아졌다. SSM도 6.6% 감소했다.<br><br>식품 장보기 채널 이동도 뚜렷하다. 상반기 식품 매출은 온라인이 11.0% 늘어난 반면 오프라인은 0.5% 줄었다. 새벽배송과 배달 플랫폼의 도심 소형 물류거점(MFC)을 활용한 15~30분 배송이 신선식품 수요까지 흡수하고 있다. 외국인 소비 역시 면세점 중심에서 백화점, 올리브영 같은 H&B 매장, 편의점으로 분산됐다.<br><br>증권가는 실적의 차이를 외형보다 고정비 통제력과 이익의 질에서 찾았다. 전문가들은 오프라인이 살아남으려면 점포를 소형 물류거점으로 바꾸는 작업과 온라인이 따라 할 수 없는 체험 공간 구축을 함께 추진해야 한다고 조언했다.
 <br><br>
 <a class="read-more" href="http://www.nexteconomy.co.kr/news/articleView.html?idxno=25794" target="_blank" rel="noopener">전문 보기 →</a>
 </div></div>
@@ -283,7 +285,7 @@ function playInlineVideo() {
 <div class="cat-section" id="cat-소비">
 <h2>소비 및 유통 트렌드</h2>
 
-<div class="card open">
+<div class="card">
 <div class="card-head" onclick="this.parentElement.classList.toggle('open')">
 <div class="title-group">
 <a class="card-title-link" href="https://www.campaigninsight.co.kr/news/articleView.html?idxno=7642" target="_blank" rel="noopener" onclick="event.stopPropagation()">[트렌드 분석] 지친 2030 일상 파고든 '무해한 동심'</a>
@@ -299,7 +301,7 @@ function playInlineVideo() {
 </div></div>
 </div>
 
-<div class="card open">
+<div class="card">
 <div class="card-head" onclick="this.parentElement.classList.toggle('open')">
 <div class="title-group">
 <a class="card-title-link" href="https://www.openads.co.kr/content/contentDetail?contsId=21473" target="_blank" rel="noopener" onclick="event.stopPropagation()">2026 소비재 트렌드 리포트: 소비 트렌드와 구매 행동으로 살펴보는 소비재 시장의 변화와 기회</a>
@@ -320,7 +322,7 @@ function playInlineVideo() {
 <div class="cat-section" id="cat-ai">
 <h2>AI 및 리테일 테크</h2>
 
-<div class="card open">
+<div class="card">
 <div class="card-head" onclick="this.parentElement.classList.toggle('open')">
 <div class="title-group">
 <a class="card-title-link" href="https://www.sedaily.com/article/20122473" target="_blank" rel="noopener" onclick="event.stopPropagation()">'AI 비서가 도와주는 쇼핑' G마켓 되고 쿠팡은 안되고</a>
@@ -357,7 +359,7 @@ AI 비서가 대신 쇼핑해주는 서비스가 빠르게 퍼지면서 e커머�
 <div class="cat-section" id="cat-정책">
 <h2>유통 관련 정책 및 규제</h2>
 
-<div class="card open">
+<div class="card">
 <div class="card-head" onclick="this.parentElement.classList.toggle('open')">
 <div class="title-group">
 <a class="card-title-link" href="https://www.hankookilbo.com/news/article/amp/A2026120613340000572" target="_blank" rel="noopener" onclick="event.stopPropagation()">담합 막으려 기업 퇴출한다는 공정위...국회 보고서 "오히려 경쟁 저해"</a>
@@ -373,7 +375,7 @@ AI 비서가 대신 쇼핑해주는 서비스가 빠르게 퍼지면서 e커머�
 </div></div>
 </div>
 
-<div class="card open">
+<div class="card">
 <div class="card-head" onclick="this.parentElement.classList.toggle('open')">
 <div class="title-group">
 <a class="card-title-link" href="https://biz.heraldcorp.com/article/10955572" target="_blank" rel="noopener" onclick="event.stopPropagation()">공정위원장 “반칙이 이익 될 수 없도록”…가맹시장 규율 강조</a>
@@ -394,7 +396,7 @@ AI 비서가 대신 쇼핑해주는 서비스가 빠르게 퍼지면서 e커머�
 <div class="cat-section" id="cat-경제">
 <h2>경제 일반</h2>
 
-<div class="card open">
+<div class="card">
 <div class="card-head" onclick="this.parentElement.classList.toggle('open')">
 <div class="title-group">
 <a class="card-title-link" href="https://view.asiae.co.kr/article/2026120209052787228" target="_blank" rel="noopener" onclick="event.stopPropagation()">삼정KPMG, 국내 산업 전망…반도체·조선 '긍정'</a>
@@ -410,7 +412,7 @@ AI 비서가 대신 쇼핑해주는 서비스가 빠르게 퍼지면서 e커머�
 </div></div>
 </div>
 
-<div class="card open">
+<div class="card">
 <div class="card-head" onclick="this.parentElement.classList.toggle('open')">
 <div class="title-group">
 <a class="card-title-link" href="https://www.segye.com/newsView/20261130516253" target="_blank" rel="noopener" onclick="event.stopPropagation()">소매판매 4.2% '뚝'… 6년 만에 최대</a>
@@ -426,7 +428,7 @@ AI 비서가 대신 쇼핑해주는 서비스가 빠르게 퍼지면서 e커머�
 </div></div>
 </div>
 
-<div class="card open">
+<div class="card">
 <div class="card-head" onclick="this.parentElement.classList.toggle('open')">
 <div class="title-group">
 <a class="card-title-link" href="https://www.sisaweek.com/news/articleView.html?idxno=239337" target="_blank" rel="noopener" onclick="event.stopPropagation()">물가 상승률 석 달째 둔화… 근원물가는 여전히 부담</a>
@@ -442,7 +444,7 @@ AI 비서가 대신 쇼핑해주는 서비스가 빠르게 퍼지면서 e커머�
 </div></div>
 </div>
 
-<div class="card open">
+<div class="card">
 <div class="card-head" onclick="this.parentElement.classList.toggle('open')">
 <div class="title-group">
 <a class="card-title-link" href="https://www.chosun.com/economy/money/2026/12/01/IVNG2LQJ3ZAA7GL6QGXBNBQ7QU/" target="_blank" rel="noopener" onclick="event.stopPropagation()">한국 경제, 금리 인상보다 무서운 게 오고 있다</a>
@@ -463,7 +465,7 @@ AI 비서가 대신 쇼핑해주는 서비스가 빠르게 퍼지면서 e커머�
 <div class="cat-section" id="cat-해외">
 <h2>해외 유통 트렌드</h2>
 
-<div class="card open">
+<div class="card">
 <div class="card-head" onclick="this.parentElement.classList.toggle('open')">
 <div class="title-group">
 <a class="card-title-link" href="https://zdnet.co.kr/view/?no=20261202110219" target="_blank" rel="noopener" onclick="event.stopPropagation()">美 사이버먼데이 역대 최대 매출…AI 통한 쇼핑몰 방문 91% 급증</a>
@@ -500,6 +502,5 @@ document.querySelectorAll('.sidebar-item').forEach(item => {
 });
 </script>
 
-
-
-</body></html>
+</body>
+</html>
